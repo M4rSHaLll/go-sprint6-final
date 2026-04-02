@@ -10,13 +10,15 @@ import (
 	"github.com/Yandex-Practicum/go1fl-sprint6-final/internal/service"
 )
 
-const indexHTMLPath = "/mnt/d/Projects/Programming/Go/study/go-sprint6-final/index.html"
-
 func RootHandler(w http.ResponseWriter, r *http.Request) {
-	data, err := os.ReadFile(indexHTMLPath)
+	data, err := os.ReadFile("index.html")
 	if err != nil {
-		http.Error(w, "Error reading index.html", http.StatusInternalServerError)
-		return
+		// пробуем альтернативный путь
+		data, err = os.ReadFile("../index.html")
+		if err != nil {
+			http.Error(w, "Error reading index.html", http.StatusInternalServerError)
+			return
+		}
 	}
 
 	w.Header().Set("Content-Type", "text/html")
